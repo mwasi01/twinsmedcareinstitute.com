@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twins - Contact Us</title>
+    <link rel="icon" href="images/Twins png.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Toastr CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Toastr JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            // https://dashboard.emailjs.com/admin/account
+            emailjs.init({
+                publicKey: "pDOFmZDBEn9GaWGM_",
+            });
+        })();
+    </script>
+    <script type="text/javascript">
+
+        window.onload = function () {
+            var form = document.getElementById('contact-form');
+            var submitButton = form.querySelector('button[type=submit]');
+            var map = L.map('map').setView([-0.30422, 36.13803], 13);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                // Add loading class to button
+                submitButton.classList.add('loading');
+                submitButton.disabled = true; // Disable t
+
+                // Get values from the form
+                var user_name = document.getElementsByName('user_name')[0].value;
+                var user_email = document.getElementsByName('user_email')[0].value;
+                var message = document.getElementsByName('message')[0].value;
+
+                // Send the email
+                emailjs.send("service_udpqfch", "template_2cwcs6b", {
+                    to_name: "Twins Medcare Institute", // This can be a dynamic value if needed
+                    reply_to: user_email, // Use the email from the form
+                    message: message, // Use the message from the form
+                    from_name: user_name, // Use the name from the form
+                    to_email: "twinsmedcareinstitute@gmail.com",
+                })
+                    .then(() => {
+                        console.log('SUCCESS!');
+                        toastr.success('Email successfully sent!', 'Success');
+                        form.reset();
+                    }, (error) => {
+                        console.log('FAILED...', error);
+                        toastr.error('Failed to send email. Please try again.', 'Error');
+
+                    })
+                    .finally(() => {
+                        // Remove loading class and re-enable button
+                        submitButton.classList.remove('loading');
+                        submitButton.disabled = false;
+                    });
+            });
+        }
+    </script>
+    <style>
+        button[type=submit] {
+            background-color: #4CAF50;
+            /* Green background */
+            color: white;
+            /* White text */
+            padding: 15px 20px;
+            /* Padding */
+            border: none;
+            /* No border */
+            border-radius: 4px;
+            /* Rounded corners */
+            cursor: pointer;
+            /* Pointer cursor on hover */
+            transition: background-color 0.3s;
+            /* Smooth transition for hover effect */
+        }
+
+        button[type=submit]:hover {
+            background-color: #45a049;
+            /* Darker shade of green on hover */
+        }
+
+        /* Style for the loading state */
+        button[type=submit].loading {
+            background-color: #ccc;
+            /* Gray background for loading state */
+            cursor: default;
+            /* Default cursor during loading */
+        }
+
+        #map {
+            height: 180px;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <section class="sub-header sub-header-image-4">
+        <nav>
+            <a href="index.html"><img src="images/Twins png.png"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="course.html">COURSES</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h2>Contact Us</h2>
+    </section>
+
+    <!-- --------Contact us content-------- -->
+
+    <section class="location">
+        <h1>Our Location</h1>
+        <div class="map">
+            <div id="map"></div>
+        </div>
+    </section>
+
+    <section class="contact-us">
+        <div class="row">
+            <div class="contact-col">
+                <h1>Our Contact Details</h1>
+                <div>
+                    <a class="plain-link" href=""><i class="fa fa-home"></i></a>
+                    <a class="plain-link" href="">
+                        <span>
+                            <h5>Twins MedCare Training Institute</h5>
+                            <p>LANET along Nakuru Lanet Road</p>
+                            <p>P.O. BOX 19544 -20100</p>
+                            <p>NAKURU</p>
+
+                        </span>
+                    </a>
+                </div>
+                <div>
+                    <a class="plain-link" href="#"><i class="fa fa-phone"></i></a>
+                    <a class="plain-link" href="#">
+                        <span>
+                            <h5>0719777300 / 0716777302</h5>
+                            <p>Monday to Saturday, 8 am to 6 pm</p>
+                        </span>
+                    </a>
+                </div>
+                <div>
+                    <a class="plain-link" href="mailto:deanadmissions@rknec.edu"><i class="fa fa-envelope-o"></i></a>
+                    <span>
+                        <a class="plain-link" href="mailto:deanadmissions@rknec.edu">
+                            <h5>twinsmedcareinstitute@gmail.com</h5>
+                            <p>Email us for admission related queries.</p>
+                        </a>
+                    </span>
+                </div>
+            </div>
+            <div class="contact-col">
+                <h1>Post your Query</h1>
+                <form id="contact-form">
+                    <input type="hidden" name="contact_number">
+                    <label>Name</label>
+                    <input type="text" name="user_name">
+                    <label>Email</label>
+                    <input type="email" name="user_email">
+                    <label>Message</label>
+                    <textarea name="message"></textarea>
+                    <button type="submit" value="Submit">Submit</button>
+                </form>
+                <div id="status"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ------- Footer -------  -->
+
+    <section class="footer">
+        <h4>About us</h4>
+        <p>
+            Twins MedCare is one of the best Nursing Assitant Training colleges in Kenya<br> Certified Institution for
+            all your Nursing Training needs.
+        </p>
+        <div class="icons">
+            <a class="plain-link" href="#"><i class="fa fa-twitter"></i></a>
+            <a class="plain-link" href="#"><i class="fa fa-facebook"></i></a>
+            <a class="plain-link" href="#"><i class="fa fa-instagram"></i></a>
+            <a class="plain-link" href="#"><i class="fa fa-youtube"></i></a>
+        </div>
+        <p>
+            Made By Alkennist-Duya Tech Solutions
+            <br>
+            Copyright @ 2024
+            <a class="plain-link icons-blue" href="#"><i class="fa fa-linkedin"></i></a>
+            <a class="plain-link icons-blue" href="#"><i class="fa fa-github"></i></a>
+            <a class="plain-link icons-blue" href="#"><i class="fa fa-instagram"></i></a>
+            <a class="plain-link icons-blue" href="#"><i class="fa fa-at"></i></a>
+        </p>
+    </section>
+
+
+    <!-- -------------JavaScript for form submission------------ -->
+    <!-- <script src="main.js"></script> -->
+
+    <!-- -------------JavaScript for toggle menu------------ -->
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+    </script>
+
+</body>
+
+</html>
